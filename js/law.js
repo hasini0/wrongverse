@@ -100,7 +100,12 @@ function choose(cands, reject) {
 }
 
 export function fitCliff(raw) {
-  const sk = resample([[0, CLIFF.h], ...raw.filter((p) => p[0] > -1.5)], 48);
+  const none = (why) => ({ q: 'cliff', family: null, why, err: Infinity, law: makeLaw(), ranking: [] });
+  const ahead = raw.filter((p) => p[0] > -1.5);
+  if (ahead.length < raw.length * 0.7 || Math.max(...raw.map((p) => p[0])) < -0.3) return none('scribble'); // drawn into the cliff
+  if (Math.max(...raw.map((p) => p[1])) > CLIFF.h + 1.6) return none('scribble'); // nothing here throws the ball upwards
+  if (raw[raw.length - 1][1] > 2.5 && Math.max(...raw.map((p) => p[0])) < 14) return none('short'); // stops in mid-air
+  const sk = resample([[0, CLIFF.h], ...ahead], 48);
   const landed = sk[sk.length - 1][1] < 1.2, ymin = landed ? 0 : Math.min(...sk.map((p) => p[1])), xmax = Math.max(...sk.map((p) => p[0]));
   const err = (L) => {
     let tr = cliffTrace(L, 0.03);
@@ -122,8 +127,8 @@ export function fitString(raw) {
   const sk0 = [[0, -1], ...raw], len = Math.min(pathLength(sk0), 7), sk = resample(sk0, 40);
   const err = (L) => gap(sk, resample(stringTrace(L, len), 40)) / Math.max(1, len / 3);
   const c = [{ family: 'newton', law: {}, err: err(NEWTON), cost: 0 }];
-  let [e, v] = search(-1.2, 1.4, (v) => err(makeLaw({ curve: v }))); c.push({ family: 'curve', law: { curve: v }, err: e, cost: Math.abs(v) < 0.14 ? 9 : 0.05 });
-  [e, v] = search(-0.6, 2, (v) => err(makeLaw({ out: v }))); c.push({ family: 'out', law: { out: v }, err: e, cost: Math.abs(v) < 0.25 ? 9 : 0.05 });
+  let [e, v] = search(0, 1.4, (v) => err(makeLaw({ curve: v }))); c.push({ family: 'curve', law: { curve: v }, err: e, cost: v < 0.2 ? 9 : 0.05 });
+  [e, v] = search(0, 1.9, (v) => err(makeLaw({ out: v }))); c.push({ family: 'out', law: { out: v }, err: e, cost: v < 0.3 ? 9 : 0.05 });
   return { q: 'string', ...choose(c, 0.45) };
 }
 
@@ -142,6 +147,13 @@ export function fitDrop(f) { // f: fraction of the tower the light ball has fall
 export const FITS = { cliff: fitCliff, string: fitString, space: fitSpace, drop: fitDrop };
 
 // ---------- What a law does to real things ----------
+// A free throw that goes in, in our universe. Used by the scene and by its caption, so they cannot disagree.
+export const SHOT = { v: 7.443, a: 0.9076, x: 4.6, y: 3.05 };
+export function shotScores(L) {
+  const b = { x: 0, y: 2.1, vx: SHOT.v * Math.cos(SHOT.a), vy: SHOT.v * Math.sin(SHOT.a), t: 0 };
+  for (let i = 0; i < 1200 && b.y > 0; i++) { const y = b.y; step(b, 1 / 120, L, () => [0, -9.8]); if (y > SHOT.y && b.y <= SHOT.y) return Math.abs(b.x - SHOT.x) < 0.2; }
+  return false;
+}
 export const facts = {
   stopKm: (L, kms) => kms / L.drag,                     // distance covered before drag wins, km
   moonFallDays: () => 4.82,                             // free fall from the Moon's distance, both masses: pi/(2*sqrt2)*sqrt(r^3/GM)
@@ -155,6 +167,6 @@ export const keyOf = (family) => KEYS[family];
 export const encode = (q, family, L) => [q, family, Math.round(L[KEYS[family]] * 1000), ...(L.spent ? ['s'] : [])].join('_');
 export function decode(code) {
   const [q, family, n, s] = String(code).split('_'), v = Number(n) / 1000;
-  if (!FITS[q] || !KEYS[family] || !Number.isFinite(v) || Math.abs(v) > 40) return null;
+  if (!FITS[q] || !KEYS[family] || !(v > 0) || v > 40) return null;
   return { q, family, law: makeLaw({ [KEYS[family]]: v, spent: s === 's' ? 1 : 0 }) };
 }

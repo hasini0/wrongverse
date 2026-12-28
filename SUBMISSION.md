@@ -37,7 +37,7 @@ It is plain JavaScript and Canvas with no build step, and there is no language m
 
 ## Challenges
 
-- **Shaky hands.** A flexible wrong law can always bend a little closer to a wobbly line than Newton can. We added a small handicap for laws with a free setting, then tested on 1,600 simulated sketches: 1,592 were matched to the right kind of law.
+- **Shaky hands.** A flexible wrong law can always bend a little closer to a wobbly line than Newton can. We added a small handicap for laws with a free setting, then tested on 1,600 simulated sketches: 1,591 were matched to the right kind of law.
 - **Staying honest.** We planned a scene where fireworks lose their swirl if circles fling things outwards. Running the law showed that they still swirl, so we cut it.
 - **Slow connections.** The service that introduces phones to the teacher sometimes took over four seconds, and early students were turned away. Both sides now retry.
 

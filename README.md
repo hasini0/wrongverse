@@ -35,7 +35,7 @@ One function, `step()` in [`js/law.js`](js/law.js), moves every body in every sc
 | Circles fling outwards | velocity is turned towards the outside on release |
 | Heavy falls faster | `a = 9.8 × (m / 70 kg)^n` |
 
-To read a drawing, the engine runs this **backwards**. Each candidate law searches for the setting whose path lies closest to the sketch, and the closest path wins. A small handicap stops laws with a free knob from beating Newton by chance. Scribbles that fit nothing are refused.
+To read a drawing, the engine runs this **backwards**. Each candidate law searches for the setting whose path lies closest to the sketch, and the closest path wins. A small handicap stops laws with a free knob from beating Newton by chance. Scribbles, backwards lines and lines that stop in mid-air are sent back.
 
 There is no language model in the app. It runs on the student's device, offline once loaded (the live classroom needs a connection).
 
@@ -47,10 +47,10 @@ There is no language model in the app. It runs on the student's device, offline 
 |---|---|---|
 | none | 100% | 100% |
 | half | 100% | 100% |
-| **normal** | **99.2%** | **100%** |
-| double | 96.0% | 99.5% |
+| **normal** | **99.1%** | **100%** |
+| double | 86.2% | 100% |
 
-These are simulated sketches. We have not tested with real students yet.
+At double shakiness, most misses (101 of 138) are lines the engine sends back to be redrawn, not wrong answers. These are simulated sketches. We have not tested with real students yet.
 
 ### Classroom and privacy
 
@@ -60,7 +60,7 @@ Phones connect straight to the teacher's browser over WebRTC. The public PeerJS 
 
 ```bash
 npm start      # http://localhost:8080
-npm test       # 15 tests, no dependencies to install
+npm test       # 18 tests, no dependencies to install
 npm run eval
 ```
 
@@ -79,7 +79,7 @@ Free for students. Schools pay a planned $2 per student per year for the class w
 ## Credits
 
 - [PeerJS](https://peerjs.com) (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT)
-- Fonts: Bricolage Grotesque and Be Vietnam Pro (SIL Open Font License), packaged by [Fontsource](https://fontsource.org)
+- Fonts: Bricolage Grotesque and Be Vietnam Pro (SIL Open Font License, texts in [`fonts/`](fonts)), packaged by [Fontsource](https://fontsource.org)
 - Demo video: narration by [Kokoro](https://github.com/hexgrad/kokoro) (Apache 2.0), recorded with Puppeteer and FFmpeg. The music and sounds are synthesised by [`video/sound.py`](video/sound.py).
 - Built with Claude Code by Anthropic, which wrote code, copy, the demo video and the deck.
 

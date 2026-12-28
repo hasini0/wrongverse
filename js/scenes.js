@@ -1,6 +1,6 @@
 // The universes. Every scene moves its bodies with step() from law.js, so what you see is
 // the student's own law at work, not a canned animation. The stage is 1600 x 1000.
-import { step, NEWTON, facts, CLIFF, cliffTrace, spaceTrace, dropFraction, makeLaw } from './law.js';
+import { step, NEWTON, facts, CLIFF, cliffTrace, spaceTrace, dropFraction, makeLaw, SHOT } from './law.js';
 import { C, TAU, disc, box, line, text, tag, face, ball, earth, sunny, moon, person, car, ship, stars, cloud, burst } from './art.js';
 
 const DT = 1 / 120, zero = () => [0, 0];
@@ -12,7 +12,7 @@ const extend = (c, col, y, h) => { c.fillStyle = col; c.fillRect(-3000, y, 7600,
 export const SCENES = {
   // ---- a free throw that goes in, in our universe ----
   court: { bg: '#ffb26b', make(L) {
-    const S = 150, X0 = 420, Y0 = 850, a = 0.9076, v = 7.443; let b, tr, t, score = 0, res;
+    const S = 150, X0 = 420, Y0 = 850, { a, v } = SHOT; let b, tr, t, score = 0, res;
     const reset = () => { b = { x: 0, y: 2.1, vx: v * Math.cos(a), vy: v * Math.sin(a), t: 0 }; tr = []; t = 0; res = 0; }; reset();
     return { get dead() { return true; }, reset, step(dt) { t += dt; if (t < 0.9) return; if (!res) { const py = b.y; step(b, dt, L, () => [0, -9.8]); tr.push([X0 + b.x * S, Y0 - b.y * S]);
         if (py > 3.05 && b.y <= 3.05 && Math.abs(b.x - 4.6) < 0.2) { score = 1; b.vx *= 0.1; b.x = 4.6; }

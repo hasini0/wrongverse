@@ -8,7 +8,7 @@ import qrcode from '../vendor/qrcode.mjs';
 
 const $ = (s) => document.querySelector(s), cv = $('#c'), ctx = cv.getContext('2d'), panel = $('#panel'), page = $('#page'), over = $('#over'), stage = $('#stage');
 const esc = (s) => String(s).replace(/[&<>"']/g, (m) => `&#${m.charCodeAt(0)};`);
-const ORDER = ['cliff', 'string', 'space', 'drop'], REPO = 'https://github.com/hasini0/wrongverse';
+const ORDER = ['cliff', 'string', 'space', 'drop'];
 let saved = {}; try { saved = JSON.parse(localStorage.wvVerses || '{}'); } catch {}
 const save = () => { try { localStorage.wvVerses = JSON.stringify(saved); } catch {} };
 
@@ -65,7 +65,7 @@ function paint() {
   document.documentElement.style.setProperty('--fam', F?.col || C.coral); over.innerHTML = ''; paintBar();
   if (m === 'ask') {
     const again = V.again ? L('Draw it again. ', 'Vẽ lại nhé. ') : '';
-    const how = V.err ? `<span class="err">${V.q === 'space' ? L('Speeding up with the engine off? Try again.', 'Tắt động cơ mà lại tăng tốc? Thử lại nhé.') : L('No universe we know moves like that. Try one clean line.', 'Không vũ trụ nào chuyển động như vậy. Thử một nét gọn gàng.')}</span>` : Q[V.q].how();
+    const how = V.err ? `<span class="err">${V.err === 'short' ? L('Keep going until the ball lands.', 'Hãy vẽ tiếp đến khi bóng chạm đất.') : V.q === 'space' ? L('Speeding up with the engine off? Try again.', 'Tắt động cơ mà lại tăng tốc? Thử lại nhé.') : L('No universe we know moves like that. Try one clean line.', 'Không vũ trụ nào chuyển động như vậy. Thử một nét gọn gàng.')}</span>` : Q[V.q].how();
     panel.innerHTML = say(again + Q[V.q].ask(), how) + `<div class="acts">${V.picking ? pickHtml() : ready() ? btn('clear', L('Redo', 'Vẽ lại'), 'quiet') + btn('fit', L('That’s my answer', 'Đây là câu trả lời'), 'go hot') : btn('pick', L('Pick an answer instead', 'Chọn thay vì vẽ'), 'quiet')}</div>`;
   }
   if (m === 'law') panel.innerHTML = f === 'newton'
@@ -93,7 +93,7 @@ const load = (sid, law) => ({ sid, scene: SCENES[sid].make(law), acc: 0 });
 const fresh = (q, o = {}) => ({ q, stroke: null, dots: null, frac: 0, placedLight: false, fit: null, run: null, runs: null, picking: false, err: 0, healed: false, again: false, owner: '', scene: null, ...o });
 function doFit() {
   const r = raw(), fit = FITS[V.q](r);
-  if (!fit.family) { play('no'); return enter({ err: 1, stroke: null, dots: null, picking: false }); }
+  if (!fit.family) { play('no'); return enter({ err: fit.why === 'short' ? 'short' : 1, stroke: null, dots: null, picking: false }); }
   const ok = fit.family === 'newton';
   if (V.again) { klass?.role === 'student' && klass.link.send({ type: 'again', q: V.q, ok }); if (ok && saved[V.q]) { saved[V.q].fixed = true; save(); } }
   else { klass?.role === 'student' && klass.link.send({ type: 'answer', q: V.q, raw: r }); saved[V.q] = { f: fit.family, l: fit.law, fixed: ok }; save(); }
