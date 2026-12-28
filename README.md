@@ -60,7 +60,7 @@ Phones connect straight to the teacher's browser over WebRTC. The public PeerJS 
 
 ```bash
 npm start      # http://localhost:8080
-npm test       # 18 tests, no dependencies to install
+npm test       # 19 tests, no dependencies to install
 npm run eval
 ```
 

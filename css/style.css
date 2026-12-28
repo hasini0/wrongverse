@@ -81,3 +81,8 @@ body.teach #panel h1{font-size:28px}body.teach #panel h2{font-size:19px;margin-b
  .acts{justify-content:stretch;max-width:none}.acts .go{flex:1}
  body.teach main{flex-direction:column}body.teach #panel{width:100%;max-height:56%}
 }
+@media(orientation:landscape) and (max-height:480px){
+ #bar{padding:4px 14px}main{flex-direction:row}
+ #panel,body.teach #panel{width:min(300px,42vw);max-height:none;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:auto;gap:12px;padding:12px 14px}
+ body.teach main{flex-direction:row}#panel h1,body.teach #panel h1{font-size:21px}#panel p{font-size:14px}#panel .say{flex:none!important}.acts{justify-content:stretch;max-width:none}.acts .go{flex:1;min-height:46px;font-size:17px;padding:0 14px}#over{padding:10px 14px}
+}

@@ -135,7 +135,9 @@ export function fitString(raw) {
 export function fitSpace(d) { // four distances after the engine stops, in "one second at cruising speed"
   const cost = (k) => Math.sqrt(d.reduce((s, x, i) => s + (x - (Math.abs(k) < 1e-6 ? i + 1 : (1 - Math.exp(-k * (i + 1))) / k)) ** 2, 0) / d.length);
   const [e, k] = search(-0.6, 8, cost, 80);
-  if (k < -0.12) return { q: 'space', family: null, err: e, law: makeLaw() };
+  const gaps = d.map((x, i) => x - (i ? d[i - 1] : 0)), early = gaps[0] + gaps[1], late = gaps[2] + gaps[3];
+  if (k < -0.12 || late > early * 1.35) return { q: 'space', family: null, err: e, law: makeLaw() }; // speeding up with the engine off
+  if (Math.min(...gaps) > 0.7 && Math.max(...gaps) < Math.min(...gaps) * 1.2) return { q: 'space', family: 'newton', law: makeLaw(), err: cost(0) }; // even taps mean steady speed
   return k < 0.1 ? { q: 'space', family: 'newton', law: makeLaw(), err: cost(0) } : { q: 'space', family: 'tired', law: makeLaw({ drag: k }), err: e };
 }
 
