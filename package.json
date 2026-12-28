@@ -1,0 +1,1 @@
+{"name":"wrongverse","version":"1.0.0","private":true,"type":"module","description":"Draw what you think happens. Wrongverse finds the law of physics that would make you right, then runs a universe on it.","scripts":{"start":"python3 -m http.server 8080","test":"node --test tests/*.test.js","eval":"for a in 0 0.5 1 2; do node tools/eval.js $a & done; wait"},"license":"MIT"}

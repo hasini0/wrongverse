@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wrongverse: be wrong, watch the universe break</title>
+<meta name="description" content="Draw what you think happens. Wrongverse works out the law of physics that would make you right, then runs a whole universe on it.">
+<meta name="theme-color" content="#14213a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; object-src 'none'; base-uri 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5638'/%3E%3Ccircle cx='22' cy='28' r='8' fill='%23fff'/%3E%3Ccircle cx='42' cy='28' r='8' fill='%23fff'/%3E%3Ccircle cx='24' cy='28' r='4'/%3E%3Ccircle cx='44' cy='28' r='4'/%3E%3Cellipse cx='32' cy='47' rx='5' ry='7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="bar"></header>
+<main>
+  <div id="stage"><canvas id="c" aria-label="Animated physics scene. Draw your prediction here."></canvas><div id="over"></div></div>
+  <section id="panel" aria-live="polite"></section>
+  <section id="page" hidden></section>
+</main>
+<script src="vendor/peerjs.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
